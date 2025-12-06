@@ -1,0 +1,55 @@
+<div class="container py-4">
+
+  <h2 class="text-center mb-4">☕ Hot Coffee Menu</h2>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border" role="status"></div>
+    <p class="mt-2">Loading coffee items...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="alert alert-danger text-center">
+    {{ error }}
+    <button class="btn btn-sm btn-danger ms-2" (click)="fetchCoffeeList()">Retry</button>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="row g-4" *ngIf="!loading && !error">
+
+    <div
+      class="col-12 col-sm-6 col-md-4 col-lg-3"
+      *ngFor="let item of coffeeItems"
+    >
+      <div class="card h-100 shadow-sm border-0">
+
+        <!-- Coffee Image -->
+        <img
+          [src]="item.image"
+          class="card-img-top"
+          alt="{{ item.title }}"
+          style="height: 180px; object-fit: cover;"
+        />
+
+        <!-- Card Body -->
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ item.title }}</h5>
+          <p class="card-text text-truncate" title="{{ item.description }}">
+            {{ item.description }}
+          </p>
+          <small class="text-muted d-block mb-2">
+            Ingredients: {{ item.ingredients.join(', ') }}
+          </small>
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="card-footer bg-white border-0 text-center">
+          <button class="btn btn-primary btn-sm me-2">Add to Cart</button>
+          <button class="btn btn-outline-dark btn-sm">Buy Now</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

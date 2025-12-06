@@ -1,0 +1,25 @@
+.card-img-top {
+  transition: transform 0.2s ease;
+  border-radius: 8px 8px 0 0;
+}
+
+.card-img-top:hover {
+  transform: scale(1.05);
+}
+
+.card-body h5 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 0.85rem;
+}
+
+.card-footer button {
+  transition: transform 0.2s ease;
+}
+
+.card-footer button:hover {
+  transform: scale(1.05);
+}
